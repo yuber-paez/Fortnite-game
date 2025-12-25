@@ -1,0 +1,16 @@
+ADMINISTRADORES:
+USUARIO:    yubergas333
+PASSWORD:   yuber123
+
+
+
+JUGADORES:
+
+USUARIO :   yubergas
+PASSWORD:   1
+
+USUARIO:    yuberasunto
+PASSWORD:   1
+
+USUARIO:    yub
+PASSWORD:   1

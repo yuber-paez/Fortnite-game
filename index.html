@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Index</title>
+  
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Fuente estilo Fortnite -->
+  <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Luckiest Guy', sans-serif;
+      color: #fff;
+    }
+
+    /* Video de fondo */
+    .video-background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1; /* lo manda al fondo */
+    }
+
+    .navbar {
+      background: transparent !important;
+    }
+
+    .nav-link {
+      color: #ffffff !important;
+      font-size: 18px;
+      margin-right: 15px;
+      padding: 5px 12px;
+      transition: 0.3s;
+    }
+
+    .nav-link.active {
+      background-color: #ffffff;
+      color: #2E0249 !important;
+      border-radius: 6px;
+    }
+
+    .avatar {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      background-size: cover;
+      background-position: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🎥 Video de fondo -->
+  <video class="video-background" muted autoplay loop playsinline>
+    <source src="resources/videos/Trailer fortnite.mp4" type="video/mp4">
+    Tu navegador no soporta videos HTML5.
+  </video>
+
+  <nav class="navbar navbar-expand-lg px-4">
+    <div class="container-fluid">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">iNICIO</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="registrarse.php">REGISTRARME</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="iniciar.php">INICIAR SESION</a>
+        </li>
+      </ul>
+      <div class="d-flex">
+        <div class="avatar" style="background-image: url('https://i.pinimg.com/564x/f4/1a/6b/f41a6bcd9302257f1cbbd6b3c5e0049a.jpg');"></div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Scripts Bootstrap -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Script para activar el link actual -->
+  <script>
+    const currentLocation = window.location.pathname.split("/").pop() || "index.html";
+    const menuItems = document.querySelectorAll(".nav-link");
+
+    menuItems.forEach(item => {
+      if(item.getAttribute("href") === currentLocation){
+        item.classList.add("active");
+      } else {
+        item.classList.remove("active");
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,292 @@
+
+    /* ====== Fondo estilo Fortnite (B3: bosque/pradera) ====== */
+    body {
+      margin: 0;
+      font-family: 'Luckiest Guy', sans-serif;
+      color: #fff;
+      overflow-x: hidden;
+      background: #0b1220;
+    }
+
+    .background-image {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url("resources/img/fortnite_forest_placeholder.jpg");
+      background-size: cover;
+      background-position: center;
+      z-index: -3;
+      filter: brightness(0.55) saturate(1.05);
+    }
+
+    .background-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background: linear-gradient(180deg, rgba(9,6,20,0.15), rgba(0,0,0,0.6));
+      mix-blend-mode: overlay;
+    }
+
+    /* ====== Top area (sin navbar) ====== */
+    .top-space {
+      height: 28px;
+      z-index: 6;
+    }
+
+    /* ====== Contenedor principal (F1: fondo completo) ====== */
+    .ui-container {
+      position: relative;
+      z-index: 6;
+      padding: 22px;
+      min-height: calc(100vh - 40px);
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+    }
+
+    /* ====== Panel izquierda: info sala + enemigos ====== */
+    .left-panel {
+      width: 36%;
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+    }
+
+    .room-card {
+      background: rgba(0,0,0,0.45);
+      border: 2px solid rgba(255,255,255,0.06);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+      backdrop-filter: blur(6px);
+    }
+
+    .room-meta {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .room-id {
+      font-size: 18px;
+      color: #FFD600;
+      text-shadow: 0 0 8px #00BFFF;
+    }
+
+    .room-timer {
+      font-size: 20px;
+      padding: 6px 12px;
+      background: linear-gradient(90deg, #8A2BE2, #00BFFF);
+      border-radius: 10px;
+      box-shadow: 0 0 18px #8A2BE2;
+    }
+
+    /* ====== Lista de enemigos (grid) - estilo tienda Fortnite (E3) ====== */
+    .enemies-grid {
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap:14px;
+      margin-top:8px;
+    }
+
+    .enemy-card {
+      position: relative;
+      border-radius: 12px;
+      padding: 12px;
+      height: 120px;
+      display:flex;
+      gap:12px;
+      align-items:center;
+      cursor:pointer;
+      transition: transform .18s ease, box-shadow .18s ease;
+      background: linear-gradient(180deg, rgba(30,6,80,0.55), rgba(6,6,20,0.45));
+      border: 2px solid rgba(255,255,255,0.06);
+    }
+
+    .enemy-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      pointer-events: none;
+      box-shadow: 0 0 30px rgba(128,0,255,0.18);
+      opacity: 0;
+      transition: opacity .18s;
+    }
+
+    .enemy-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    }
+
+    .enemy-card.selected {
+      transform: translateY(-6px) scale(1.02);
+      border: 2px solid #FFD600;
+    }
+    .enemy-card.selected::after { opacity: 1; }
+
+    .enemy-avatar {
+      width: 86px;
+      height: 86px;
+      border-radius: 10px;
+      overflow:hidden;
+      border: 2px solid rgba(255,255,255,0.06);
+      background: #111;
+      flex-shrink:0;
+    }
+    .enemy-avatar img { width:100%; height:100%; object-fit:cover; }
+
+    .enemy-info h5 { margin:0; font-size:18px; letter-spacing:1px;}
+    .hp-bar {
+      width: 100%;
+      height: 10px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 8px;
+      overflow:hidden;
+      margin-top:6px;
+      border:1px solid rgba(0,0,0,0.3);
+    }
+    .hp-fill {
+      height:100%;
+      background: linear-gradient(90deg,#ff5f5f,#ffb86b);
+      width:75%;
+    }
+
+    /* ====== Panel derecha: armas, disparo, atacar ====== */
+    .right-panel {
+      width: 36%;
+      display:flex;
+      flex-direction:column;
+      gap:18px;
+      align-items:stretch;
+    }
+
+    .weapons-grid {
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:12px;
+    }
+
+    .weapon-card {
+      position: relative;
+      border-radius: 12px;
+      padding: 10px;
+      height: 130px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:8px;
+      cursor:pointer;
+      transition: transform .15s ease, box-shadow .15s ease;
+      background: linear-gradient(180deg, rgba(12,6,40,0.55), rgba(6,6,6,0.3));
+      border:2px solid rgba(255,255,255,0.05);
+      text-align:center;
+    }
+
+    .weapon-card img.weapon-img {
+      width: 84px;
+      height: 64px;
+      object-fit: contain;
+      margin-top:4px;
+    }
+
+    .weapon-card .weapon-name { font-size:14px; margin-top:6px; }
+    .weapon-card.selected {
+      transform: translateY(-6px);
+      border: 2px solid #00BFFF;
+      box-shadow: 0 0 26px rgba(0,191,255,0.18);
+    }
+
+    .rarity-label {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      font-size: 12px;
+      font-weight:700;
+      padding:4px 8px;
+      border-radius: 10px;
+      color:#fff;
+      text-shadow: 0 0 6px rgba(0,0,0,0.6);
+      box-shadow: 0 0 12px rgba(0,0,0,0.35);
+    }
+    .rarity-common { background: #6b6b6b; }
+    .rarity-uncommon { background: #2ecc71; }
+    .rarity-rare { background: #3498db; }
+    .rarity-epic { background: #8A2BE2; }
+    .rarity-legendary { background: linear-gradient(90deg,#FFD600,#FFA500); color:#2E0249; }
+
+    /* ====== Disparo (D3) mini-cards ====== */
+    .shot-options {
+      display:flex;
+      gap:12px;
+      justify-content:flex-start;
+      align-items:center;
+    }
+
+    .shot-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.25));
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor:pointer;
+      width: 120px;
+      text-align:center;
+      transition: transform .15s ease, box-shadow .15s ease;
+      border: 2px solid rgba(255,255,255,0.04);
+    }
+    .shot-card:hover { transform: translateY(-6px); }
+    .shot-card.selected {
+      border: 2px solid #FFD600;
+      box-shadow: 0 0 18px #FFD600;
+      transform: translateY(-6px);
+    }
+    .shot-card i { font-size: 24px; display:block; margin-bottom:6px; }
+
+    /* ====== Botón Atacar ====== */
+    .attack-row {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-top:6px;
+    }
+
+    .attack-btn {
+      background: linear-gradient(90deg, #ff5f5f, #ffb86b);
+      border: none;
+      color: #2E0249;
+      font-size: 20px;
+      padding: 12px 26px;
+      border-radius: 14px;
+      box-shadow: 0 0 30px rgba(255,120,90,0.25);
+      cursor: pointer;
+      font-weight:700;
+    }
+
+    .attack-btn:disabled {
+      opacity: 0.45;
+      transform: none;
+      box-shadow:none;
+      cursor:not-allowed;
+    }
+
+    /* animación del botón al disparar */
+    .attack-btn.shoot {
+      animation: shootFlash .45s ease-in-out;
+    }
+    @keyframes shootFlash {
+      0% { transform: scale(1); box-shadow: 0 0 30px rgba(255,120,90,0.25); }
+      50% { transform: scale(0.96); box-shadow: 0 0 60px rgba(255,200,100,0.5); }
+      100% { transform: scale(1); box-shadow: 0 0 30px rgba(255,120,90,0.25); }
+    }
+
+    /* ====== Responsive (LAY1 designed for wide screens) ====== */
+    @media (max-width: 1100px) {
+      .ui-container { flex-direction: column; align-items:stretch; padding:18px; }
+      .left-panel, .right-panel { width:100%; }
+      .weapons-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    @media (max-width: 700px) {
+      .weapons-grid { grid-template-columns: repeat(3,1fr); }
+      .enemies-grid { grid-template-columns: repeat(1,1fr); }
+    }
